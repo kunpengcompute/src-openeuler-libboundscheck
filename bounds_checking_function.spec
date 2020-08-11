@@ -1,7 +1,7 @@
 %define debug_package %{nil}
 Name:           bounds_checking_function
 Version:	v1.1.10
-Release:        2
+Release:        3
 License:        Mulan PSL v2
 Summary:	Enhanced safety functions
 Url:		https://gitee.com/openeuler/bounds_checking_function
