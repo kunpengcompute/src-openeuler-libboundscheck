@@ -1,11 +1,11 @@
 %define debug_package %{nil}
-Name:           bounds_checking_function
+Name:           libboundscheck
 Version:	v1.1.10
-Release:        3
+Release:        4
 License:        Mulan PSL v2
 Summary:	Enhanced safety functions
-Url:		https://gitee.com/openeuler/bounds_checking_function
-Source:		%{name}-%{version}.tar
+Url:		https://gitee.com/openeuler/libboundscheck
+Source:		https://gitee.com/openeuler/libboundscheck/repository/archive/%{name}-%{version}.tar.gz
 
 #Dependency
 BuildRequires:	gcc make rpm-build
@@ -13,19 +13,20 @@ BuildRequires:	gcc make rpm-build
 Requires:	glibc
 
 %description
-bounds_checking_function provides a set of functions of 
+libboundscheck provides a set of functions of 
 the common memory/string operation classes.
 
 %prep
 %setup -q
 
 %build
-cd build
 make %{?_smp_mflags}
 
 %install
 mkdir -p %{buildroot}%{_libdir}/ 
+mkdir -p %{buildroot}%{_includedir}/
 cp lib/*.so %{buildroot}%{_libdir}/
+cp include/securec.h %{buildroot}%{_includedir}/
 
 %clean
 rm -rf %{buildroot}
@@ -36,7 +37,8 @@ rm -rf %{buildroot}
 
 %files
 %defattr(-,root,root)
-%{_libdir}/libsecurec.so
+%{_libdir}/libboundscheck.so
+%{_includedir}/securec.h
 %doc README.md
 %license LICENSE
 
