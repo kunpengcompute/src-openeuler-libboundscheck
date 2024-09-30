@@ -1,7 +1,7 @@
 %define debug_package %{nil}
 Name:           libboundscheck
-Version:	v1.1.11
-Release:        6
+Version:	v1.1.16
+Release:        1
 License:        Mulan PSL v2
 Summary:	Enhanced safety functions
 Url:		https://gitee.com/openeuler/libboundscheck
@@ -45,6 +45,9 @@ rm -rf %{buildroot}
 %license LICENSE
 
 %changelog
+* Mon Sep 30 2024 zhangxingrong <zhangxingrong@uniontech.cn> - v1.1.16-1
+- Update Version to 1.1.16
+
 * Sat May 08 2021 Plus_Liu <plusworld97@outlook.com> - v1.1.11-1
 - Update Version.
 * Mon Jun 22 2020 Guoshuai Sun <sunguoshuai@huawei.com> - v1.1.10-2
