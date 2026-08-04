@@ -1,5 +1,5 @@
-git_url: https://gitee.com/openeuler/libboundscheck
-version_control: gitee
+git_url: https://atomgit.com/openeuler/libboundscheck
+version_control: atomgit
 src_repo: openeuler/libboundscheck
 tag_prefix: "^v"
 seperator: "."

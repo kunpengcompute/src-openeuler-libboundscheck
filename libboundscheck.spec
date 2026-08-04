@@ -1,11 +1,11 @@
 %define debug_package %{nil}
 Name:           libboundscheck
 Version:	v1.1.16
-Release:        1
+Release:        2
 License:        Mulan PSL v2
 Summary:	Enhanced safety functions
-Url:		https://gitee.com/openeuler/libboundscheck
-Source:		https://gitee.com/openeuler/libboundscheck/repository/archive/%{name}-%{version}.tar.gz
+Url:		https://atomgit.com/openeuler/libboundscheck
+Source:		https://atomgit.com/openeuler/libboundscheck/repository/archive/%{name}-%{version}.tar.gz
 
 #Dependency
 BuildRequires:	gcc make rpm-build
@@ -45,6 +45,9 @@ rm -rf %{buildroot}
 %license LICENSE
 
 %changelog
+* Tue Aug 4 2026 Han Jinpeng <hanjinpeng@kylinos.cn> - v1.1.16-2
+- fix the wrong url
+
 * Mon Sep 30 2024 zhangxingrong <zhangxingrong@uniontech.cn> - v1.1.16-1
 - Update Version to 1.1.16
 
