@@ -1,0 +1,14 @@
+libboundscheck (1.1.11-1) unstable; urgency=medium
+
+  * Update to version 1.1.11.
+  * Add Debian packaging based on the openEuler RPM package.
+  * Support building a Debian 3.0 (quilt) source package.
+  * Package the versioned shared library separately from development files.
+
+ -- Plus_Liu <plusworld97@outlook.com>  Sat, 08 May 2021 00:00:00 +0800
+
+libboundscheck (1.1.10-2) unstable; urgency=medium
+
+  * Fix build error.
+
+ -- Guoshuai Sun <sunguoshuai@huawei.com>  Mon, 22 Jun 2020 00:00:00 +0800

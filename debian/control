@@ -1,0 +1,31 @@
+Source: libboundscheck
+Section: libs
+Priority: optional
+Maintainer: Han Jinpeng <hanjinpeng@kylinos.cn>
+Build-Depends: debhelper-compat (= 13), gcc, make
+Standards-Version: 4.6.2
+Rules-Requires-Root: no
+Homepage: https://atomgit.com/openeuler/libboundscheck
+
+Package: libboundscheck
+Architecture: any
+Multi-Arch: same
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: enhanced safety functions for memory and string operations
+ libboundscheck implements commonly used bounds-checking interfaces for
+ memory and string operations, including memcpy_s, strcpy_s and sprintf_s.
+ The interfaces follow the C11 Annex K bounds-checking interface model.
+ .
+ This package contains the runtime shared library.
+
+Package: libboundscheck-dev
+Section: libdevel
+Architecture: any
+Multi-Arch: same
+Depends: libboundscheck (= ${binary:Version}), ${misc:Depends}
+Description: development files for libboundscheck
+ libboundscheck implements commonly used C11 Annex K style bounds-checking
+ interfaces for memory and string operations.
+ .
+ This package contains the public header files and linker symbolic link needed
+ to build applications with libboundscheck.

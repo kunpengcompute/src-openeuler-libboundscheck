@@ -1,0 +1,30 @@
+#!/usr/bin/make -f
+
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+DPKG_EXPORT_BUILDFLAGS = 1
+include /usr/share/dpkg/buildflags.mk
+
+UPSTREAM_VERSION := $(shell dpkg-parsechangelog -S Version | sed 's/^[0-9]*://; s/-[^-]*$$//')
+LIB_SOVERSION := $(firstword $(subst ., ,$(UPSTREAM_VERSION)))
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	dh_auto_build -- \
+		CC="$(CC)" \
+		CFLAG="$(CPPFLAGS) $(CFLAGS) -Iinclude -fPIC -Wall -DNDEBUG" \
+		LD_FLAG="$(LDFLAGS) -Wl,-soname,libboundscheck.so.$(LIB_SOVERSION) -fPIC"
+
+override_dh_auto_install:
+	install -D -m 0644 lib/libboundscheck.so \
+		debian/libboundscheck/usr/lib/$(DEB_HOST_MULTIARCH)/libboundscheck.so.$(UPSTREAM_VERSION)
+	ln -s libboundscheck.so.$(UPSTREAM_VERSION) \
+		debian/libboundscheck/usr/lib/$(DEB_HOST_MULTIARCH)/libboundscheck.so.$(LIB_SOVERSION)
+	install -d debian/libboundscheck-dev/usr/lib/$(DEB_HOST_MULTIARCH)
+	ln -s libboundscheck.so.$(LIB_SOVERSION) \
+		debian/libboundscheck-dev/usr/lib/$(DEB_HOST_MULTIARCH)/libboundscheck.so
+	install -D -m 0644 include/securec.h \
+		debian/libboundscheck-dev/usr/include/securec.h
+	install -D -m 0644 include/securectype.h \
+		debian/libboundscheck-dev/usr/include/securectype.h
